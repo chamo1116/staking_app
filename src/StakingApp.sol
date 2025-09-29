@@ -37,17 +37,10 @@ contract StakingApp is Ownable {
 
     // 1. Deposit
     function depositTokens(uint256 tokenAmountToDeposit_) external {
-        require(
-            tokenAmountToDeposit_ == fixedStakingAmount,
-            "Incorrect Amount"
-        );
+        require(tokenAmountToDeposit_ == fixedStakingAmount, "Incorrect Amount");
         require(userBalance[msg.sender] == 0, "User already deposited");
 
-        IERC20(stakingToken).transferFrom(
-            msg.sender,
-            address(this),
-            tokenAmountToDeposit_
-        );
+        IERC20(stakingToken).transferFrom(msg.sender, address(this), tokenAmountToDeposit_);
         userBalance[msg.sender] += tokenAmountToDeposit_;
         elapsePeriod[msg.sender] = block.timestamp;
 
@@ -76,7 +69,7 @@ contract StakingApp is Ownable {
         elapsePeriod[msg.sender] = block.timestamp;
 
         // 4. Transfer rewards
-        (bool success, ) = msg.sender.call{value: rewardPerPeriod}("");
+        (bool success,) = msg.sender.call{value: rewardPerPeriod}("");
         require(success, "Transfer failed");
 
         emit ClaimRewards(msg.sender, rewardPerPeriod);

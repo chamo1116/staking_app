@@ -25,13 +25,8 @@ contract StakingAppTest is Test {
 
     function setUp() external {
         stakingToken = new StakingToken(name_, symbol_);
-        stakingApp = new StakingApp(
-            address(stakingToken),
-            owner_,
-            stakingPeriod_,
-            fixedStakingAmount_,
-            rewardPerPeriod_
-        );
+        stakingApp =
+            new StakingApp(address(stakingToken), owner_, stakingPeriod_, fixedStakingAmount_, rewardPerPeriod_);
     }
 
     function testStakingTokenCorrectCorrectlyDeployed() external view {
@@ -69,7 +64,7 @@ contract StakingAppTest is Test {
 
         uint256 etherValue = 1 ether;
         uint256 balanceBefore = address(stakingApp).balance;
-        (bool success, ) = address(stakingApp).call{value: etherValue}("");
+        (bool success,) = address(stakingApp).call{value: etherValue}("");
         uint256 balanceAfter = address(stakingApp).balance;
         require(success, "Transfer failed");
 
@@ -255,7 +250,7 @@ contract StakingAppTest is Test {
         vm.startPrank(owner_);
         uint256 etherAmount = 100000 ether;
         vm.deal(owner_, etherAmount);
-        (bool success, ) = address(stakingApp).call{value: etherAmount}("");
+        (bool success,) = address(stakingApp).call{value: etherAmount}("");
         require(success, "Test transfer failed");
         vm.stopPrank();
 
